@@ -1,7 +1,7 @@
-# recordings
+# starling
 
 Pages that read the designs of tunnel49's repositories aloud. Each one is a single file with the sound inside, and
-opens at `https://tunnel49.github.io/recordings/<repository>-<issue>.html`.
+opens at `https://tunnel49.github.io/starling/<repository>-<issue>.html`.
 
 - `.github/workflows/pages.yaml` makes a page when it is asked to with a `repository_dispatch`, and publishes the site.
   [Loom's spec](https://github.com/tunnel49/loom/blob/main/openspec/specs/design-site/spec.md) says what it does.
