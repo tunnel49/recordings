@@ -93,7 +93,7 @@ jobs:
         run: |
           releases=https://github.com/k2-fsa/sherpa-onnx/releases/download
           get() { # address, checksum, what to take out of it
-            curl -sSfL --retry 3 -o "$RUNNER_TEMP/archive" "$1"
+            curl -sSfL --retry 8 -o "$RUNNER_TEMP/archive" "$1"
             echo "$2  $RUNNER_TEMP/archive" | sha256sum --check
             tar -xjf "$RUNNER_TEMP/archive" -C "$RUNNER_TEMP/speech" "$3"
             rm "$RUNNER_TEMP/archive"
@@ -113,7 +113,8 @@ jobs:
           PULL_REQUEST: ${{ steps.design.outputs.pull_request }}
           PAGE: ${{ steps.design.outputs.page }}
         run: |
-          curl -sSfL --retry 3 -o "$RUNNER_TEMP/design.md" "$URL"
+          # curl doubles its wait each time: eight retries last about four minutes.
+          curl -sSfL --retry 8 -o "$RUNNER_TEMP/design.md" "$URL"
           export PATH="$RUNNER_TEMP/speech/$SPEECH/bin:$PATH" KOKORO_MODEL="$RUNNER_TEMP/speech/$MODEL"
           mkdir "$RUNNER_TEMP/page"
           go run ./cmd/design-page "$RUNNER_TEMP/design.md" "$PULL_REQUEST" "$RUNNER_TEMP/page/$PAGE"
